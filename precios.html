@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precios | Consentidos VetSpa</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="precios.js"></script>
+  <style>
+    .contenedor {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: #ffffffb3;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+      color: #263F94;
+      margin-bottom: 15px;
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .filtros input, .filtros select {
+      width: 200px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .tarjeta {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
+    }
+
+    .tarjeta:hover {
+      transform: scale(1.02);
+    }
+
+    .tarjeta h3 {
+      background-color: #263F94;
+      color: white;
+      padding: 12px;
+      border-radius: 12px 12px 0 0;
+      margin: -20px -20px 12px -20px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .tarjeta p {
+      margin: 5px 0;
+      font-weight: 500;
+    }
+
+    .back {
+      margin-top: 30px;
+      background-color: #263F94;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .back:hover {
+      background-color: #1b2f6d;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>💰 Precios de servicios</h1>
+    <p class="sub">Consulta los precios según el tipo de mascota y el servicio 🐾</p>
+
+    <div class="filtros">
+      <select id="filtroTipo">
+        <option value="">Todos los tipos</option>
+        <option value="Miniatura pelo corto">Miniatura pelo corto</option>
+        <option value="Miniatura pelo largo">Miniatura pelo largo</option>
+        <option value="Pequeños pelo corto">Pequeños pelo corto</option>
+        <option value="Pequeños pelo largo">Pequeños pelo largo</option>
+        <option value="Mediano pelo corto">Mediano pelo corto</option>
+        <option value="Mediano pelo Largo">Mediano pelo Largo</option>
+        <option value="Grande pelo corto">Grande pelo corto</option>
+        <option value="Grande pelo medio">Grande pelo medio</option>
+        <option value="Grande pelo largo">Grande pelo largo</option>
+        <option value="Extra grande">Extra grande</option>
+        <option value="Gigante pelo corto">Gigante pelo corto</option>
+        <option value="Gigante pelo largo">Gigante pelo largo</option>
+        <option value="Gato pelo corto">Gato pelo corto</option>
+        <option value="Gato pelo Largo">Gato pelo Largo</option>
+      </select>
+      <input id="filtroRaza" placeholder="Filtrar por raza">
+    </div>
+
+    <div class="tarjetas" id="tarjetasContenedor"></div>
+
+    <button class="back" onclick="location.href='index.html'">⬅️ Volver al inicio</button>
+  </div>
+</body>
+</html>

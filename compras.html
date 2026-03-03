@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrar compra | Consentidos VetSpa</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="compras.js"></script>
+  <style>
+    .contenedor {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: #ffffffb3;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+      color: #263F94;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: 500;
+      color: #263F94;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      width: 100%;
+    }
+
+    /* 🔧 Ajuste de ancho de campos */
+    .fila {
+      display: flex;
+      gap: 20px;
+    }
+
+    .campo {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Proporciones personalizadas */
+    .fila-1 .campo:first-child { flex: 0.4; } /* Fecha más angosta */
+    .fila-1 .campo:last-child  { flex: 0.6; } /* Proveedor más ancha */
+
+    .fila-2 .campo, .fila-3 .campo { flex: 1; } /* Campos iguales */
+
+    button[type="submit"], .back {
+      background-color: #263F94;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    button:hover, .back:hover {
+      background-color: #1b2f6d;
+      transform: scale(1.05);
+    }
+
+    /* 🔧 Botones alineados horizontalmente */
+    .botones {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .burbuja {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background-color: #263F94;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      z-index: 1000;
+    }
+
+    .burbuja.mostrar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .burbuja.exito {
+      background-color: #2ecc71;
+    }
+
+    .burbuja.error {
+      background-color: #e74c3c;
+    }
+
+    /* 🔧 Ocultar campo precio unitario */
+    #unitario {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="contenedor">
+    <h1>Registro de compras</h1>
+    <form id="form-compras">
+      <!-- 🔧 Fila 1: Fecha y Proveedor -->
+      <div class="fila fila-1">
+        <div class="campo">
+          <label for="fecha">📅 Fecha de compra:</label>
+          <input type="date" id="fecha" required>
+        </div>
+        <div class="campo">
+          <label for="proveedor">🏪 Proveedor:</label>
+          <input type="text" id="proveedor" list="lista-proveedores" placeholder="Escribe o selecciona un proveedor" required>
+          <datalist id="lista-proveedores"></datalist>
+        </div>
+      </div>
+
+      <!-- 🔧 Fila 2: Producto y Tipo -->
+      <div class="fila fila-2">
+        <div class="campo">
+          <label for="producto">🐾 Producto:</label>
+          <input type="text" id="producto" list="lista-productos" placeholder="Nombre del producto" required>
+          <datalist id="lista-productos"></datalist>
+        </div>
+        <div class="campo">
+          <label for="tipo">📦 Tipo de producto:</label>
+          <input type="text" id="tipo" list="lista-tipos" placeholder="Ejemplo: Shampoo, Juguete, Alimento..." required>
+          <datalist id="lista-tipos"></datalist>
+        </div>
+      </div>
+
+      <!-- 🔧 Fila 3: Cantidad y Precio total -->
+      <div class="fila fila-3">
+        <div class="campo">
+          <label for="cantidad">🔢 Cantidad:</label>
+          <input type="number" id="cantidad" placeholder="Número de unidades" min="1" required>
+        </div>
+        <div class="campo">
+          <label for="precio">💰 Precio total de compra:</label>
+          <input type="number" id="precio" placeholder="Precio total" min="0" step="0.01" required>
+        </div>
+      </div>
+
+      <!-- 🔧 Campo oculto de precio unitario -->
+      <input type="text" id="unitario" readonly>
+
+      <!-- 🔧 Botones alineados -->
+      <div class="botones">
+        <button type="submit">💾 Guardar compra</button>
+        <button type="button" class="back" onclick="window.location.href='inventarios.html'">📋 Ver inventario</button>
+        <button type="button" class="back" onclick="location.href='index.html'">⬅️ Volver al inicio</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="burbuja" id="burbuja"></div>
+</body>
+</html>

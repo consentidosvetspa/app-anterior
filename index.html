@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consentidos VetSpa</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos del Contenedor Principal */
+        .contenedor {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffffb3;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        h1 {
+            color: #263F94;
+            margin-bottom: 5px;
+        }
+
+        p.sub {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        /* Estilos de las Tarjetas de Navegación */
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta {
+            background-color: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            color: #263F94;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .tarjeta h2 {
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .tarjeta p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .tarjeta.admin {
+            background-color: #f0f0f0;
+            /* Fondo diferente para tareas administrativas */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <h1>🏡 Consentidos VetSpa</h1>
+        <p class="sub">Sistema de gestión para clientes, citas y precios.</p>
+
+        <div class="tarjetas">
+
+            <a href="agenda_citas.html" class="tarjeta">
+                <h2>📅 Agendar Cita</h2>
+                <p>Crea, consulta y gestiona el horario de servicios.</p>
+            </a>
+
+            <a href="crear_cliente.html" class="tarjeta">
+                <h2>➕ Crear Cliente</h2>
+                <p>Registra una nueva mascota y su dueño en la base de datos.</p>
+            </a>
+
+            <a href="consulta_clientes.html" class="tarjeta">
+                <h2>📋 Consulta Clientes</h2>
+                <p>Busca, edita o elimina los registros de clientes existentes.</p>
+            </a>
+
+            <a href="precios.html" class="tarjeta">
+                <h2>💰 Precios</h2>
+                <p>Consulta los precios de servicios segmentados por tamaño y raza.</p>
+            </a>
+
+            <a href="compras.html" class="tarjeta">
+                <h2>🛒 Compras </h2>
+                <p>Manejo de inventario y registro de proveedores.</p>
+            </a>
+            <a href="ventas.html" class="tarjeta admin">
+                <h2>💵 Ventas (Pendiente)</h2>
+                <p>Registro de transacciones diarias.</p>
+            </a>
+
+        </div>
+    </div>
+</body>
+
+</html>

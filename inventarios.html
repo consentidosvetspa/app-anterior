@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventarios | Consentidos VetSpa</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="inventarios.js"></script>
+  <style>
+    body {
+      background-color: #f7f8fc;
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .contenedor {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: #ffffffb3;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+      color: #263F94;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 500;
+      color: #263F94;
+    }
+
+    select, input {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      width: 100%;
+      max-width: 250px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #263F94;
+      color: white;
+      text-transform: uppercase;
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background-color: #f2f4ff;
+    }
+
+    .back {
+      margin-top: 25px;
+      background-color: #263F94;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .back:hover {
+      background-color: #1b2f6d;
+      transform: scale(1.05);
+    }
+
+    /* 🌸 Burbuja de confirmación */
+    .burbuja {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background-color: #263F94;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      z-index: 1000;
+    }
+
+    .burbuja.mostrar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .burbuja.exito {
+      background-color: #2ecc71; /* Verde éxito */
+    }
+
+    .burbuja.error {
+      background-color: #e74c3c; /* Rojo error */
+    }
+  </style>
+</head>
+
+<body>
+  <div class="contenedor">
+    <h1>📦 Inventarios - Compras Registradas</h1>
+
+    <!-- Filtros -->
+    <div class="filtros">
+      <div>
+        <label for="filtroMes">Mes:</label>
+        <select id="filtroMes">
+          <option value="">Todos</option>
+          <option value="01">Enero</option>
+          <option value="02">Febrero</option>
+          <option value="03">Marzo</option>
+          <option value="04">Abril</option>
+          <option value="05">Mayo</option>
+          <option value="06">Junio</option>
+          <option value="07">Julio</option>
+          <option value="08">Agosto</option>
+          <option value="09">Septiembre</option>
+          <option value="10">Octubre</option>
+          <option value="11">Noviembre</option>
+          <option value="12">Diciembre</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="filtroProveedor">Proveedor:</label>
+        <input type="text" id="filtroProveedor" placeholder="Nombre del proveedor...">
+      </div>
+
+      <div>
+        <label for="filtroProducto">Producto:</label>
+        <input type="text" id="filtroProducto" placeholder="Nombre del producto...">
+      </div>
+    </div>
+
+    <!-- Tabla de resultados -->
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Proveedor</th>
+          <th>Producto</th>
+          <th>Tipo</th>
+          <th>Cantidad</th>
+          <th>Precio Total</th>
+          <th>Precio Unitario</th>
+        </tr>
+      </thead>
+      <tbody id="tablaInventario">
+        <tr><td colspan="7" style="text-align:center;">Cargando datos...</td></tr>
+      </tbody>
+    </table>
+
+    <button class="back" onclick="window.location.href='compras.html'">← Volver a Compras</button>
+  </div>
+
+  <!-- Burbuja -->
+  <div class="burbuja" id="burbuja"></div>
+</body>
+</html>

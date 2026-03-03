@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cliente | Consentidos VetSpa</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="crear_cliente.js"></script>
+  <style>
+    .contenedor {
+      max-width: 900px;
+      margin: 0 auto;
+      background-color: #ffffffb3;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    h1 {
+      color: #263F94;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    label {
+      font-weight: 500;
+      color: #263F94;
+    }
+
+    input, select {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+    }
+
+    button[type="submit"] {
+      background-color: #263F94;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #1b2f6d;
+      transform: scale(1.03);
+    }
+
+    .back {
+      margin-top: 20px;
+      background-color: #263F94;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .back:hover {
+      background-color: #1b2f6d;
+      transform: scale(1.05);
+    }
+
+    /* 🌸 BURBUJA DE CONFIRMACIÓN */
+    .burbuja {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      background-color: #263F94;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      z-index: 1000;
+    }
+
+    .burbuja.mostrar {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .burbuja.exito {
+      background-color: #2ecc71; /* Verde éxito */
+    }
+
+    .burbuja.error {
+      background-color: #e74c3c; /* Rojo error */
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Crear cliente 🐾</h1>
+
+    <form id="clienteForm">
+      <label>Nombre de la mascota:</label>
+      <input type="text" id="nombreMascota" required>
+
+      <label>Tipo de mascota:</label>
+      <select id="tipoMascota" required>
+        <option value="">Selecciona</option>
+        <option value="Perro">Perro</option>
+        <option value="Gato">Gato</option>
+      </select>
+
+      <label>Raza:</label>
+      <input type="text" id="raza" placeholder="Ej: Labrador, Persa, Criollo..." required>
+
+      <label>Nombre del dueño:</label>
+      <input type="text" id="nombreDueno" required>
+
+      <label>Celular:</label>
+      <input 
+        type="text" 
+        id="celular" 
+        maxlength="10" 
+        placeholder="Ej: 3001234567" 
+        required 
+        inputmode="numeric"
+        pattern="[0-9]*"
+      >
+
+      <button type="submit">💾 Guardar cliente</button>
+    </form>
+
+    <button class="back" onclick="location.href='index.html'">⬅️ Volver al inicio</button>
+  </div>
+
+  <!-- 🌸 Burbuja de notificación -->
+  <div id="burbuja" class="burbuja"></div>
+</body>
+</html>

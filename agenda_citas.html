@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Agendar Cita | Consentidos VetSpa</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* (Conservé exactamente tus estilos visuales, con pequeños ajustes para solapamiento) */
+        .contenedor {
+            max-width: 1200px; 
+            margin: 0 auto;
+            background-color: #ffffffb3;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        h1 { color: #263F94; margin-bottom: 20px; }
+
+        .controles-semana {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            margin-top: 30px; 
+        }
+
+        .controles-semana button {
+            background-color: #263F94;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .controles-semana button:hover { background-color: #1b2f6d; }
+
+        #rangoFechas { font-size: 1.2em; font-weight: 600; color: #263F94; }
+
+        .agenda-tabla { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: visible; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); }
+        .agenda-tabla th { background-color: #A1F2F9; color: #263F94; padding: 10px 5px; border: 1px solid #ccc; }
+        .agenda-tabla td { width: 14%; height: 25px; padding: 2px; border: 1px solid #eee; vertical-align: top; cursor: pointer; transition: background-color 0.1s; position: relative; overflow: visible; }
+        .agenda-tabla td:hover { background-color: #f0f8ff; }
+        .agenda-tabla th.hora { width: 5%; background-color: #263F94; color: white; padding: 10px; }
+
+        /* cita como bloque absoluto sobre la celda inicio (se adapta horizontalmente) */
+        .cita-slot {
+            color: white;
+            border-radius: 6px;
+            padding: 6px 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 2px;
+            overflow: hidden;
+            white-space: normal; /* permitimos multilinea para mostrar servicio */
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+            position: absolute;
+            top: 2px;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2px;
+        }
+        .cita-slot .cita-nombre { font-weight: 700; font-size: 0.9em; }
+        .cita-slot .cita-servicio { font-weight: 600; font-size: 0.75em; opacity: 0.95; }
+        .cita-slot .cita-raza { font-size: 0.75em; opacity: 0.9; }
+
+        .bloqueado { background-color: #F5B7B1 !important; cursor: default !important; }
+        .slot-libre { background-color: #D5F5E3; color: #1E8449; font-weight: 500; text-align: center; }
+        .slot-seleccionado { background-color: #28B463 !important; color: white !important; }
+        .slot-provisional { background-color: #58D68D !important; color: white !important; }
+
+        .filtros-formulario { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 25px; }
+        .cliente-opciones { display: flex; flex-direction: column; gap: 5px; min-width: 250px; }
+        .filtros-formulario select, .filtros-formulario input[type="text"], .filtros-formulario input[type="number"], .filtros-formulario input[type="tel"] { padding: 10px; border-radius: 10px; border: 1px solid #ccc; min-width: 150px; }
+        .cliente-nuevo-fields { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px; border: 1px dashed #263F94; border-radius: 10px; margin-top: 10px; }
+
+        #fecha, #hora { display: none; }
+        #agendarCitaBtn { width: 100%; background-color: #263F94; color: white; border: none; border-radius: 12px; padding: 15px; font-size: 18px; margin-top: 20px; cursor: pointer; transition: 0.3s; display: none; }
+        #agendarCitaBtn:hover { background-color: #1b2f6d; }
+        .back { margin-top: 30px; }
+
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.4); }
+        .modal-content { background-color: #fefefe; margin: 10% auto; padding: 20px; border: 1px solid #888; width: 80%; max-width: 600px; border-radius: 10px; }
+        .close { color: #aaa; float: right; font-size: 28px; font-weight: bold; }
+        .close:hover, .close:focus { color: black; text-decoration: none; cursor: pointer; }
+
+        .search-item { padding: 10px; border-bottom: 1px solid #eee; cursor: pointer; transition: background-color 0.2s; }
+        .search-item:hover { background-color: #f1f1f1; }
+        .search-item.selected { background-color: #A1F2F9; font-weight: bold; }
+
+        .detalle-cita { max-width: 420px; margin: 0 auto; background: white; padding: 20px; border-radius: 12px; text-align: left; position: relative; }
+        .detalle-cita h3 { color: #263F94; margin-top: 0; }
+        .detalle-cita p { margin: 6px 0; }
+        .btn-eliminar-cita { background: #e74c3c; color: white; border: none; padding: 10px 14px; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+        .btn-cerrar-detalle { position: absolute; top: 10px; right: 12px; background: transparent; border: none; font-size: 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>📅 Agendar Nueva Cita</h1>
+        <p class="sub">1. Selecciona cliente y servicio. 2. Elige un horario disponible en el calendario.</p>
+
+        <form id="formCita" class="filtros-formulario">
+
+            <div class="cliente-opciones">
+                <select id="tipoCliente" required>
+                    <option value="">-- Selecciona el Cliente --</option>
+                    <option value="existente">Cliente Existente (Buscar)</option>
+                    <option value="nuevo">Cliente Nuevo</option>
+                </select>
+                <input type="hidden" id="mascotaId" name="mascotaId">
+                <span id="clienteSeleccionadoInfo" style="font-weight: bold; color: green; display: none;"></span>
+            </div>
+
+            <select id="servicio" required>
+                <option value="">Selecciona un servicio</option>
+            </select>
+
+            <select id="filtroDuracion" title="Duración estimada (minutos)">
+                <option value="60">60 minutos</option>
+                <option value="30">30 minutos</option>
+                <option value="90">90 minutos</option>
+                <option value="120">120 minutos</option>
+                <option value="15">15 minutos</option>
+                <option value="45">45 minutos</option>
+                <option value="75">75 minutos</option>
+            </select>
+
+            <div id="clienteNuevoContainer" class="cliente-nuevo-fields" style="display: none;">
+                <input type="text" id="nombreDueno" placeholder="Nombre del Dueño">
+                <input type="tel" id="celular" placeholder="Celular (Ej: 3001234567)">
+                <input type="text" id="nombreMascota" placeholder="Nombre de la Mascota">
+                <input type="text" id="raza" placeholder="Raza">
+                <select id="tipoMascota">
+                    <option value="">Tipo de Mascota</option>
+                    <option value="Perro">Perro</option>
+                    <option value="Gato">Gato</option>
+                </select>
+            </div>
+
+            <input type="date" id="fecha" name="fecha">
+            <input type="time" id="hora" name="hora">
+            <input type="number" id="duracion" name="duracion" value="60" min="15" step="15" style="display: none;">
+        </form>
+
+        <div class="calendario">
+            <div class="controles-semana">
+                <button id="anteriorSemana">← Semana Anterior</button>
+                <span id="rangoFechas"></span>
+                <button id="siguienteSemana">Semana Siguiente →</button>
+            </div>
+
+            <table class="agenda-tabla">
+                <thead>
+                    <tr id="diasSemana">
+                        <th class="hora">Hora</th>
+                    </tr>
+                </thead>
+                <tbody id="citasBody">
+                </tbody>
+            </table>
+        </div>
+
+        <button id="agendarCitaBtn" style="display: none;">✅ Agendar Cita</button>
+
+        <button class="back" onclick="location.href='index.html'">⬅️ Volver al inicio</button>
+    </div>
+
+    <!-- Modal buscar cliente -->
+    <div id="clienteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeModal">&times;</span>
+            <h2>Buscar Cliente Existente</h2>
+            <input type="text" id="searchBox" placeholder="Buscar por Mascota, Dueño o Celular...">
+            <div id="searchList">
+                <p>Ingresa un término para empezar la búsqueda.</p>
+            </div>
+            <button id="seleccionarClienteBtn" style="display: none; margin-top: 15px;" class="controles-semana button">Seleccionar Cliente</button>
+        </div>
+    </div>
+
+    <!-- Modal detalle de cita -->
+    <div id="detalleModal" class="modal">
+      <div class="modal-content detalle-cita" id="detalleContent">
+        <button class="btn-cerrar-detalle" id="cerrarDetalle">&times;</button>
+        <h3 class="detalle-titulo">📅 Detalles de la cita</h3>
+
+        <div class="detalle-info">
+          <p><strong>🕒 Hora:</strong> <span id="detalleHora"></span></p>
+          <p><strong>🐶 Mascota:</strong> <span id="detalleNombreMascota"></span></p>
+          <p><strong>🧴 Tipo Estética:</strong> <span id="detalleServicio"></span></p>
+          <p><strong>🧬 Raza:</strong> <span id="detalleRaza"></span></p>
+          <p><strong>⏱️ Duración:</strong> <span id="detalleDuracion"></span> minutos</p>
+        </div>
+
+        <div class="detalle-botones">
+          <button class="btn-eliminar-cita" id="btnEliminarCita">🗑️ Eliminar cita</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="agenda_citas.js"></script>
+</body>
+</html>
